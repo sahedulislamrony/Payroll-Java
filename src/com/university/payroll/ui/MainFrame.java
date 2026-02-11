@@ -12,6 +12,18 @@ public class MainFrame extends JFrame {
 
         JTabbedPane tabbedPane = new JTabbedPane();
 
+        tabbedPane.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(java.awt.event.MouseEvent e) {
+                int tabIndex = tabbedPane.indexAtLocation(e.getX(), e.getY());
+                if (tabIndex >= 0) {
+                    tabbedPane.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                } else {
+                    tabbedPane.setCursor(Cursor.getDefaultCursor());
+                }
+            }
+        });
+
         tabbedPane.addTab("Add Employee", new AddEmployeePanel());
         tabbedPane.addTab("View Employees", new ViewEmployeeListPanel());
         tabbedPane.addTab("Process Payroll", new ProcessSalaryPanel());

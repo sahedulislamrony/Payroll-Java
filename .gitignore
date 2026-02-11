@@ -1,0 +1,5 @@
+# Ignore build artifacts
+bin/
+
+# Ignore dependencies
+lib/

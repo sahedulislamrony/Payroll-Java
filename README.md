@@ -8,8 +8,11 @@ A Java Swing-based application for managing university employee payrolls, integr
 - **Employee List:** View all employees in a tabular format.
 - **Salary Adjustment:** Double-click on an employee in the list to update their Basic Salary, Allowances, and Deductions.
 - **Payroll Processing:** Calculate and store monthly salaries, enforcing sequential payment order.
-- **Salary Receipts:** Generate detailed pay slips for individual employees.
-- **Reports:** Generate salary breakdown reports by Faculty, Department, or Designation.
+- **Salary Receipts:** Generate detailed pay slips for individual employees and save them as PDFs.
+- **Reports:** Generate salary breakdown reports by Faculty, Department, or Designation and save them as PDFs.
+- **PDF Generation:** Automatically save receipts and reports as centered, formatted PDFs in the Downloads folder.
+- **Auto-fill Year:** The current year is automatically pre-filled in all year input fields for convenience.
+- **Interactive UI:** Enhanced tab navigation with hover effects.
 
 ## Project Structure
 
@@ -24,6 +27,7 @@ PayrollSystem/
 │   └── test/         # Helper scripts for data population
 ├── lib/              # External JAR dependencies (MongoDB Driver)
 ├── bin/              # Compiled .class files
+├── install_dependency.sh # Script to download dependencies
 ├── compile.sh        # Script to compile the project
 └── run.sh            # Script to run the application
 ```
@@ -57,13 +61,14 @@ PayrollSystem/
 
 1.  **Start MongoDB:** Ensure your MongoDB service is running.
 2.  **Open Terminal:** Navigate to the project root directory.
-3.  **Compile:**
+3.  **Install Dependencies (First time only):**
     ```bash
-    ./compile.sh
+    ./install_dependency.sh
+    # Downloads MongoDB Driver and OpenPDF library to lib/
     ```
-4.  **Run:**
+4.  **Compile and Run:**
     ```bash
-    ./run.sh
+    ./compile.sh && ./run.sh
     ```
 
 ## Development Notes

@@ -33,6 +33,7 @@ public class ProcessSalaryPanel extends JPanel {
         
         gbc.gridx = 1;
         txtYear = new JTextField(10);
+        txtYear.setText(String.valueOf(java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)));
         add(txtYear, gbc);
 
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 2;
